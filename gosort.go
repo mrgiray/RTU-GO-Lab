@@ -103,8 +103,15 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+    copied := make([]int, len(nums))
+    copy(copied, nums)
+
+    k := ChunkCount(len(copied))
+    chunks := SplitChunks(copied, k)
+
+    SortChunks(chunks, SortChunk)
+
+    return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
